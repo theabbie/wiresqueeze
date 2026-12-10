@@ -1,0 +1,2090 @@
+{
+  "scope": "JSON Schema 2020-12 vocabularies, plus explicitly tagged draft-7 compatibility. Coverage is representative, not a complete conformance suite.",
+  "positive": [
+    {
+      "id": "null",
+      "schema": {
+        "type": "null"
+      },
+      "features": [
+        "type"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "boolean",
+      "schema": {
+        "type": "boolean"
+      },
+      "features": [
+        "type"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "integer-bounds",
+      "schema": {
+        "type": "integer",
+        "minimum": -1000,
+        "maximum": 1000
+      },
+      "features": [
+        "type",
+        "minimum",
+        "maximum"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "integer-exclusive",
+      "schema": {
+        "type": "integer",
+        "exclusiveMinimum": -30,
+        "exclusiveMaximum": 30,
+        "multipleOf": 3
+      },
+      "features": [
+        "exclusiveMinimum",
+        "exclusiveMaximum",
+        "multipleOf"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "number-bounds",
+      "schema": {
+        "type": "number",
+        "minimum": -20,
+        "maximum": 20,
+        "multipleOf": 0.25
+      },
+      "features": [
+        "type",
+        "minimum",
+        "maximum",
+        "multipleOf"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "number-exclusive",
+      "schema": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "exclusiveMaximum": 5,
+        "multipleOf": 0.5
+      },
+      "features": [
+        "exclusiveMinimum",
+        "exclusiveMaximum",
+        "multipleOf"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "string-unicode",
+      "schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12
+      },
+      "features": [
+        "type",
+        "minLength",
+        "maxLength"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "string-pattern",
+      "schema": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,15}$",
+        "minLength": 1,
+        "maxLength": 16
+      },
+      "features": [
+        "pattern",
+        "minLength",
+        "maxLength"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "type-union",
+      "schema": {
+        "type": [
+          "string",
+          "integer",
+          "null"
+        ],
+        "maxLength": 6,
+        "minimum": -9,
+        "maximum": 9
+      },
+      "features": [
+        "type"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "const-unicode",
+      "schema": {
+        "const": {
+          "message": "Hello 世界 🦀",
+          "escape": "\n\"\\"
+        }
+      },
+      "features": [
+        "const"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "enum-mixed",
+      "schema": {
+        "enum": [
+          null,
+          true,
+          false,
+          0,
+          12,
+          "red",
+          "世界",
+          [
+            1,
+            2
+          ],
+          {
+            "x": "y"
+          }
+        ]
+      },
+      "features": [
+        "enum"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "empty-schema",
+      "schema": {},
+      "features": [
+        "empty-schema"
+      ],
+      "note": "Unconstrained grammar; generation is byte-budgeted.",
+      "draft": "2020-12",
+      "max_bytes": 4096
+    },
+    {
+      "id": "true-schema",
+      "schema": true,
+      "features": [
+        "boolean-schema:true"
+      ],
+      "note": "Unconstrained grammar; generation is byte-budgeted.",
+      "draft": "2020-12",
+      "max_bytes": 4096
+    },
+    {
+      "id": "array-items",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": -99,
+          "maximum": 99
+        },
+        "minItems": 0,
+        "maxItems": 16
+      },
+      "features": [
+        "items",
+        "minItems",
+        "maxItems",
+        "type"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "array-prefix-items",
+      "schema": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          },
+          {
+            "enum": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "features": [
+        "prefixItems",
+        "items",
+        "minItems",
+        "maxItems"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "array-prefix-tail",
+      "schema": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "const": "head"
+          }
+        ],
+        "items": {
+          "type": "boolean"
+        },
+        "minItems": 2,
+        "maxItems": 8
+      },
+      "features": [
+        "prefixItems",
+        "items"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "array-legacy-tuple",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "array",
+        "items": [
+          {
+            "enum": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        "additionalItems": false,
+        "minItems": 2
+      },
+      "features": [
+        "additionalItems",
+        "items:tuple-draft7"
+      ],
+      "note": "Legacy tuple syntax is validated under draft 7.",
+      "draft": "draft7",
+      "max_bytes": 2048
+    },
+    {
+      "id": "object-required-optional",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "features": [
+        "properties",
+        "required",
+        "additionalProperties",
+        "type"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "object-additional",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": {
+          "type": "boolean"
+        },
+        "minProperties": 1,
+        "maxProperties": 4
+      },
+      "features": [
+        "additionalProperties",
+        "minProperties",
+        "maxProperties"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "object-patterns",
+      "schema": {
+        "type": "object",
+        "patternProperties": {
+          "^s_[a-z]{1,4}$": {
+            "type": "string",
+            "maxLength": 5
+          },
+          "^n_[a-z]{1,4}$": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          }
+        },
+        "additionalProperties": false,
+        "minProperties": 1,
+        "maxProperties": 4
+      },
+      "features": [
+        "patternProperties",
+        "minProperties",
+        "maxProperties"
+      ],
+      "note": "Patterns are disjoint; independently checked for duplicate-key semantic loss.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "object-empty",
+      "schema": {
+        "type": "object",
+        "maxProperties": 0
+      },
+      "features": [
+        "maxProperties"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "any-of",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          {
+            "type": "string",
+            "pattern": "^[abc]{1,6}$"
+          }
+        ]
+      },
+      "features": [
+        "anyOf"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "one-of-disjoint",
+      "schema": {
+        "oneOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        ]
+      },
+      "features": [
+        "oneOf"
+      ],
+      "note": "Disjoint branches; overlapping oneOf is a rejection case.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "all-of-intersection",
+      "schema": {
+        "allOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "maximum": 100
+          },
+          {
+            "multipleOf": 5
+          }
+        ]
+      },
+      "features": [
+        "allOf"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "sibling-intersection",
+      "schema": {
+        "type": "integer",
+        "minimum": 3,
+        "anyOf": [
+          {
+            "maximum": 5
+          },
+          {
+            "minimum": 10,
+            "maximum": 12
+          }
+        ]
+      },
+      "features": [
+        "sibling-intersection",
+        "anyOf"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "local-ref",
+      "schema": {
+        "$defs": {
+          "item": {
+            "enum": [
+              "red",
+              "green",
+              "blue"
+            ]
+          }
+        },
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/item"
+        },
+        "minItems": 1,
+        "maxItems": 8
+      },
+      "features": [
+        "$defs",
+        "$ref"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "ref-sibling",
+      "schema": {
+        "$defs": {
+          "n": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          }
+        },
+        "$ref": "#/$defs/n",
+        "minimum": 10
+      },
+      "features": [
+        "$ref",
+        "sibling-intersection"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "anchor-id",
+      "schema": {
+        "$id": "https://example.test/stress/root",
+        "$defs": {
+          "n": {
+            "$anchor": "number",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          }
+        },
+        "$ref": "#number"
+      },
+      "features": [
+        "$id",
+        "$anchor",
+        "$ref"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "legacy-definitions",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "definitions": {
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          }
+        },
+        "$ref": "#/definitions/n"
+      },
+      "features": [
+        "definitions",
+        "$schema"
+      ],
+      "note": "",
+      "draft": "draft7",
+      "max_bytes": 2048
+    },
+    {
+      "id": "recursive-ref",
+      "schema": {
+        "$defs": {
+          "node": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "boolean"
+              },
+              "next": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/node"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "next"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "$ref": "#/$defs/node"
+      },
+      "features": [
+        "$ref:recursive",
+        "anyOf"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 4096
+    },
+    {
+      "id": "metadata",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://example.test/metadata",
+        "$comment": "stress annotations",
+        "title": "Example",
+        "description": "Annotation coverage",
+        "default": "hello",
+        "readOnly": true,
+        "writeOnly": false,
+        "examples": [
+          "hello"
+        ],
+        "type": "string",
+        "maxLength": 8,
+        "contentMediaType": "text/plain",
+        "contentEncoding": "base64"
+      },
+      "features": [
+        "$schema",
+        "$id",
+        "$comment",
+        "title",
+        "description",
+        "default",
+        "readOnly",
+        "writeOnly",
+        "examples",
+        "contentMediaType",
+        "contentEncoding"
+      ],
+      "note": "Metadata/content annotations are present but impose no validation assertion.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "nested-batch",
+      "schema": {
+        "type": "array",
+        "minItems": 12,
+        "maxItems": 24,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "state": {
+              "enum": [
+                "pending",
+                "ready",
+                "done"
+              ]
+            },
+            "tags": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 3,
+              "items": {
+                "enum": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            }
+          },
+          "required": [
+            "id",
+            "state",
+            "tags"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "features": [
+        "nested-composition"
+      ],
+      "note": "",
+      "draft": "2020-12",
+      "max_bytes": 8192
+    },
+    {
+      "id": "format-date",
+      "schema": {
+        "type": "string",
+        "format": "date",
+        "pattern": "^202[0-9]-(0[1-9]|1[0-2])-(0[1-9]|1[0-9]|2[0-8])$"
+      },
+      "features": [
+        "format",
+        "format:date"
+      ],
+      "note": "Bounded format domain; dates exclude leap/day-boundary ambiguity. Format assertions are independently validated.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "format-date-time",
+      "schema": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "^202[0-9]-01-(0[1-9]|1[0-9]|2[0-8])T(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+      },
+      "features": [
+        "format",
+        "format:date-time"
+      ],
+      "note": "Bounded format domain; dates exclude leap/day-boundary ambiguity. Format assertions are independently validated.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "format-time",
+      "schema": {
+        "type": "string",
+        "format": "time",
+        "pattern": "^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+      },
+      "features": [
+        "format",
+        "format:time"
+      ],
+      "note": "Bounded format domain; dates exclude leap/day-boundary ambiguity. Format assertions are independently validated.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "format-duration",
+      "schema": {
+        "type": "string",
+        "format": "duration",
+        "pattern": "^P[1-9]DT[1-9]H$"
+      },
+      "features": [
+        "format",
+        "format:duration"
+      ],
+      "note": "Bounded format domain; dates exclude leap/day-boundary ambiguity. Format assertions are independently validated.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "format-email",
+      "schema": {
+        "type": "string",
+        "format": "email",
+        "pattern": "^[a-z]{1,8}@[a-z]{1,8}\\.test$"
+      },
+      "features": [
+        "format",
+        "format:email"
+      ],
+      "note": "Bounded format domain; dates exclude leap/day-boundary ambiguity. Format assertions are independently validated.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "format-hostname",
+      "schema": {
+        "type": "string",
+        "format": "hostname",
+        "pattern": "^[a-z]{1,8}\\.[a-z]{2,5}$"
+      },
+      "features": [
+        "format",
+        "format:hostname"
+      ],
+      "note": "Bounded format domain; dates exclude leap/day-boundary ambiguity. Format assertions are independently validated.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "format-ipv4",
+      "schema": {
+        "type": "string",
+        "format": "ipv4",
+        "pattern": "^10\\.[0-9]\\.[0-9]\\.[0-9]$"
+      },
+      "features": [
+        "format",
+        "format:ipv4"
+      ],
+      "note": "Bounded format domain; dates exclude leap/day-boundary ambiguity. Format assertions are independently validated.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "format-ipv6",
+      "schema": {
+        "type": "string",
+        "format": "ipv6",
+        "pattern": "^2001:db8:[0-9a-f]{1,4}::[0-9a-f]{1,4}$"
+      },
+      "features": [
+        "format",
+        "format:ipv6"
+      ],
+      "note": "Bounded format domain; dates exclude leap/day-boundary ambiguity. Format assertions are independently validated.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "format-uuid",
+      "schema": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      },
+      "features": [
+        "format",
+        "format:uuid"
+      ],
+      "note": "Bounded format domain; dates exclude leap/day-boundary ambiguity. Format assertions are independently validated.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "format-uri",
+      "schema": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://[a-z]{1,8}\\.test/[a-z]{0,8}$"
+      },
+      "features": [
+        "format",
+        "format:uri"
+      ],
+      "note": "Bounded format domain; dates exclude leap/day-boundary ambiguity. Format assertions are independently validated.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "vocabulary",
+      "schema": {
+        "$vocabulary": {
+          "https://json-schema.org/draft/2020-12/vocab/core": true
+        },
+        "type": "boolean"
+      },
+      "features": [
+        "$vocabulary"
+      ],
+      "note": "$vocabulary declaration is accepted as metadata; this does not prove custom-vocabulary processing support.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "deprecated",
+      "schema": {
+        "deprecated": true,
+        "type": "boolean"
+      },
+      "features": [
+        "deprecated"
+      ],
+      "note": "Accepted annotation; no decoding/content-validation assertion is claimed.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "content-schema",
+      "schema": {
+        "type": "string",
+        "contentSchema": {
+          "type": "object"
+        },
+        "maxLength": 8
+      },
+      "features": [
+        "contentSchema"
+      ],
+      "note": "Accepted annotation; no decoding/content-validation assertion is claimed.",
+      "draft": "2020-12",
+      "max_bytes": 2048
+    },
+    {
+      "id": "large-batch",
+      "schema": {
+        "type": "array",
+        "minItems": 128,
+        "maxItems": 256,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "state": {
+              "enum": [
+                "pending",
+                "ready",
+                "done"
+              ]
+            },
+            "tags": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 3,
+              "items": {
+                "enum": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            }
+          },
+          "required": [
+            "id",
+            "state",
+            "tags"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "features": [
+        "nested-composition"
+      ],
+      "note": "Larger documents exercise repeated codec state transitions and compression beyond fixed framing overhead.",
+      "draft": "2020-12",
+      "max_bytes": 65536
+    },
+    {
+      "id": "mutual-ref",
+      "schema": {
+        "$defs": {
+          "a": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "A"
+              },
+              "value": {
+                "type": "boolean"
+              },
+              "next": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/b"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "value",
+              "next"
+            ],
+            "additionalProperties": false
+          },
+          "b": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "B"
+              },
+              "value": {
+                "type": "boolean"
+              },
+              "next": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/a"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "value",
+              "next"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "$ref": "#/$defs/a"
+      },
+      "features": [
+        "$ref",
+        "$ref:mutual",
+        "anyOf"
+      ],
+      "note": "Two definitions refer to each other: A -> B -> A, with null termination.",
+      "draft": "2020-12",
+      "max_bytes": 4096
+    },
+    {
+      "id": "deep-self-ref",
+      "schema": {
+        "$defs": {
+          "node": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "boolean"
+              },
+              "next": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/node"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "next"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "$ref": "#/$defs/node"
+      },
+      "features": [
+        "$ref",
+        "$ref:deep",
+        "$ref:recursive"
+      ],
+      "note": "Depth-directed mask generation: force recursive branches to 16, 32, 48 and 63 containers; randomly sample boolean values. Every emitted byte is mask-checked.",
+      "draft": "2020-12",
+      "max_bytes": 16384,
+      "generation": {
+        "chain": "self",
+        "depths": [
+          16,
+          32,
+          48,
+          63
+        ]
+      }
+    },
+    {
+      "id": "deep-mutual-ref",
+      "schema": {
+        "$defs": {
+          "a": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "A"
+              },
+              "value": {
+                "type": "boolean"
+              },
+              "next": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/b"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "value",
+              "next"
+            ],
+            "additionalProperties": false
+          },
+          "b": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "B"
+              },
+              "value": {
+                "type": "boolean"
+              },
+              "next": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/a"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "value",
+              "next"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "$ref": "#/$defs/a"
+      },
+      "features": [
+        "$ref",
+        "$ref:deep",
+        "$ref:mutual"
+      ],
+      "note": "Depth-directed mask generation: force recursive branches to 16, 32, 48 and 63 containers; randomly sample boolean values. Every emitted byte is mask-checked.",
+      "draft": "2020-12",
+      "max_bytes": 16384,
+      "generation": {
+        "chain": "mutual",
+        "depths": [
+          16,
+          32,
+          48,
+          63
+        ]
+      }
+    }
+  ],
+  "negative": [
+    {
+      "id": "false-schema",
+      "schema": false,
+      "features": [
+        "boolean-schema:false"
+      ],
+      "note": "Unsatisfiable schema; generation cannot produce a document."
+    },
+    {
+      "id": "not",
+      "schema": {
+        "not": {
+          "type": "null"
+        }
+      },
+      "features": [
+        "not"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "conditional",
+      "schema": {
+        "if": {
+          "type": "integer"
+        },
+        "then": {
+          "minimum": 2
+        },
+        "else": {
+          "type": "string"
+        }
+      },
+      "features": [
+        "if",
+        "then",
+        "else"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "contains",
+      "schema": {
+        "type": "array",
+        "contains": {
+          "const": 1
+        },
+        "minContains": 1,
+        "maxContains": 2
+      },
+      "features": [
+        "contains",
+        "minContains",
+        "maxContains"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unique-items",
+      "schema": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "integer"
+        }
+      },
+      "features": [
+        "uniqueItems"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "dependent-required",
+      "schema": {
+        "type": "object",
+        "dependentRequired": {
+          "a": [
+            "b"
+          ]
+        }
+      },
+      "features": [
+        "dependentRequired"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "dependent-schemas",
+      "schema": {
+        "type": "object",
+        "dependentSchemas": {
+          "a": {
+            "required": [
+              "b"
+            ]
+          }
+        }
+      },
+      "features": [
+        "dependentSchemas"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "property-names",
+      "schema": {
+        "type": "object",
+        "propertyNames": {
+          "pattern": "^[a-z]+$"
+        }
+      },
+      "features": [
+        "propertyNames"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unevaluated-properties",
+      "schema": {
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "features": [
+        "unevaluatedProperties"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unevaluated-items",
+      "schema": {
+        "type": "array",
+        "unevaluatedItems": false
+      },
+      "features": [
+        "unevaluatedItems"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "dynamic-ref",
+      "schema": {
+        "$dynamicAnchor": "node",
+        "$dynamicRef": "#node"
+      },
+      "features": [
+        "$dynamicRef",
+        "$dynamicAnchor"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "legacy-dependencies",
+      "schema": {
+        "type": "object",
+        "dependencies": {
+          "a": [
+            "b"
+          ]
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "features": [
+        "dependencies"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "remote-ref",
+      "schema": {
+        "$ref": "https://example.invalid/no-network.json"
+      },
+      "features": [
+        "$ref:remote"
+      ],
+      "note": "Remote retrieval is disabled; no network is required."
+    },
+    {
+      "id": "overlapping-one-of",
+      "schema": {
+        "oneOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "features": [
+        "oneOf:overlap"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "overlapping-patterns",
+      "schema": {
+        "type": "object",
+        "patternProperties": {
+          "^a": {
+            "type": "string"
+          },
+          "a$": {
+            "type": "integer"
+          }
+        }
+      },
+      "features": [
+        "patternProperties:overlap"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "lookaround",
+      "schema": {
+        "type": "string",
+        "pattern": "^(?=a)a$"
+      },
+      "features": [
+        "pattern:lookaround"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unsupported-format-idn-email",
+      "schema": {
+        "type": "string",
+        "format": "idn-email"
+      },
+      "features": [
+        "format:idn-email"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unsupported-format-idn-hostname",
+      "schema": {
+        "type": "string",
+        "format": "idn-hostname"
+      },
+      "features": [
+        "format:idn-hostname"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unsupported-format-iri",
+      "schema": {
+        "type": "string",
+        "format": "iri"
+      },
+      "features": [
+        "format:iri"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unsupported-format-iri-reference",
+      "schema": {
+        "type": "string",
+        "format": "iri-reference"
+      },
+      "features": [
+        "format:iri-reference"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unsupported-format-uri-reference",
+      "schema": {
+        "type": "string",
+        "format": "uri-reference"
+      },
+      "features": [
+        "format:uri-reference"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unsupported-format-uri-template",
+      "schema": {
+        "type": "string",
+        "format": "uri-template"
+      },
+      "features": [
+        "format:uri-template"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unsupported-format-json-pointer",
+      "schema": {
+        "type": "string",
+        "format": "json-pointer"
+      },
+      "features": [
+        "format:json-pointer"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unsupported-format-relative-json-pointer",
+      "schema": {
+        "type": "string",
+        "format": "relative-json-pointer"
+      },
+      "features": [
+        "format:relative-json-pointer"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    },
+    {
+      "id": "unsupported-format-regex",
+      "schema": {
+        "type": "string",
+        "format": "regex"
+      },
+      "features": [
+        "format:regex"
+      ],
+      "note": "Unsupported by the pinned llguidance compiler."
+    }
+  ],
+  "coverage": {
+    "type": {
+      "status": "generated",
+      "cases": [
+        "null",
+        "boolean",
+        "integer-bounds",
+        "number-bounds",
+        "string-unicode",
+        "type-union",
+        "array-items",
+        "object-required-optional"
+      ]
+    },
+    "minimum": {
+      "status": "generated",
+      "cases": [
+        "integer-bounds",
+        "number-bounds"
+      ]
+    },
+    "maximum": {
+      "status": "generated",
+      "cases": [
+        "integer-bounds",
+        "number-bounds"
+      ]
+    },
+    "exclusiveMinimum": {
+      "status": "generated",
+      "cases": [
+        "integer-exclusive",
+        "number-exclusive"
+      ]
+    },
+    "exclusiveMaximum": {
+      "status": "generated",
+      "cases": [
+        "integer-exclusive",
+        "number-exclusive"
+      ]
+    },
+    "multipleOf": {
+      "status": "generated",
+      "cases": [
+        "integer-exclusive",
+        "number-bounds",
+        "number-exclusive"
+      ]
+    },
+    "minLength": {
+      "status": "generated",
+      "cases": [
+        "string-unicode",
+        "string-pattern"
+      ]
+    },
+    "maxLength": {
+      "status": "generated",
+      "cases": [
+        "string-unicode",
+        "string-pattern"
+      ]
+    },
+    "pattern": {
+      "status": "generated",
+      "cases": [
+        "string-pattern"
+      ]
+    },
+    "const": {
+      "status": "generated",
+      "cases": [
+        "const-unicode"
+      ]
+    },
+    "enum": {
+      "status": "generated",
+      "cases": [
+        "enum-mixed"
+      ]
+    },
+    "empty-schema": {
+      "status": "generated",
+      "cases": [
+        "empty-schema"
+      ]
+    },
+    "boolean-schema:true": {
+      "status": "generated",
+      "cases": [
+        "true-schema"
+      ]
+    },
+    "items": {
+      "status": "generated",
+      "cases": [
+        "array-items",
+        "array-prefix-items",
+        "array-prefix-tail"
+      ]
+    },
+    "minItems": {
+      "status": "generated",
+      "cases": [
+        "array-items",
+        "array-prefix-items"
+      ]
+    },
+    "maxItems": {
+      "status": "generated",
+      "cases": [
+        "array-items",
+        "array-prefix-items"
+      ]
+    },
+    "prefixItems": {
+      "status": "generated",
+      "cases": [
+        "array-prefix-items",
+        "array-prefix-tail"
+      ]
+    },
+    "additionalItems": {
+      "status": "generated",
+      "cases": [
+        "array-legacy-tuple"
+      ]
+    },
+    "items:tuple-draft7": {
+      "status": "generated",
+      "cases": [
+        "array-legacy-tuple"
+      ]
+    },
+    "properties": {
+      "status": "generated",
+      "cases": [
+        "object-required-optional"
+      ]
+    },
+    "required": {
+      "status": "generated",
+      "cases": [
+        "object-required-optional"
+      ]
+    },
+    "additionalProperties": {
+      "status": "generated",
+      "cases": [
+        "object-required-optional",
+        "object-additional"
+      ]
+    },
+    "minProperties": {
+      "status": "generated",
+      "cases": [
+        "object-additional",
+        "object-patterns"
+      ]
+    },
+    "maxProperties": {
+      "status": "generated",
+      "cases": [
+        "object-additional",
+        "object-patterns",
+        "object-empty"
+      ]
+    },
+    "patternProperties": {
+      "status": "generated",
+      "cases": [
+        "object-patterns"
+      ]
+    },
+    "anyOf": {
+      "status": "generated",
+      "cases": [
+        "any-of",
+        "sibling-intersection",
+        "recursive-ref",
+        "mutual-ref"
+      ]
+    },
+    "oneOf": {
+      "status": "generated",
+      "cases": [
+        "one-of-disjoint"
+      ]
+    },
+    "allOf": {
+      "status": "generated",
+      "cases": [
+        "all-of-intersection"
+      ]
+    },
+    "sibling-intersection": {
+      "status": "generated",
+      "cases": [
+        "sibling-intersection",
+        "ref-sibling"
+      ]
+    },
+    "$defs": {
+      "status": "generated",
+      "cases": [
+        "local-ref"
+      ]
+    },
+    "$ref": {
+      "status": "generated",
+      "cases": [
+        "local-ref",
+        "ref-sibling",
+        "anchor-id",
+        "mutual-ref",
+        "deep-self-ref",
+        "deep-mutual-ref"
+      ]
+    },
+    "$id": {
+      "status": "generated",
+      "cases": [
+        "anchor-id",
+        "metadata"
+      ]
+    },
+    "$anchor": {
+      "status": "generated",
+      "cases": [
+        "anchor-id"
+      ]
+    },
+    "definitions": {
+      "status": "generated",
+      "cases": [
+        "legacy-definitions"
+      ]
+    },
+    "$schema": {
+      "status": "generated",
+      "cases": [
+        "legacy-definitions",
+        "metadata"
+      ]
+    },
+    "$ref:recursive": {
+      "status": "generated",
+      "cases": [
+        "recursive-ref",
+        "deep-self-ref"
+      ]
+    },
+    "$comment": {
+      "status": "annotation-only",
+      "cases": [
+        "metadata"
+      ]
+    },
+    "title": {
+      "status": "annotation-only",
+      "cases": [
+        "metadata"
+      ]
+    },
+    "description": {
+      "status": "annotation-only",
+      "cases": [
+        "metadata"
+      ]
+    },
+    "default": {
+      "status": "annotation-only",
+      "cases": [
+        "metadata"
+      ]
+    },
+    "readOnly": {
+      "status": "annotation-only",
+      "cases": [
+        "metadata"
+      ]
+    },
+    "writeOnly": {
+      "status": "annotation-only",
+      "cases": [
+        "metadata"
+      ]
+    },
+    "examples": {
+      "status": "annotation-only",
+      "cases": [
+        "metadata"
+      ]
+    },
+    "contentMediaType": {
+      "status": "annotation-only",
+      "cases": [
+        "metadata"
+      ]
+    },
+    "contentEncoding": {
+      "status": "annotation-only",
+      "cases": [
+        "metadata"
+      ]
+    },
+    "nested-composition": {
+      "status": "generated",
+      "cases": [
+        "nested-batch",
+        "large-batch"
+      ]
+    },
+    "format": {
+      "status": "generated",
+      "cases": [
+        "format-date",
+        "format-date-time",
+        "format-time",
+        "format-duration",
+        "format-email",
+        "format-hostname",
+        "format-ipv4",
+        "format-ipv6",
+        "format-uuid",
+        "format-uri"
+      ]
+    },
+    "format:date": {
+      "status": "generated",
+      "cases": [
+        "format-date"
+      ]
+    },
+    "format:date-time": {
+      "status": "generated",
+      "cases": [
+        "format-date-time"
+      ]
+    },
+    "format:time": {
+      "status": "generated",
+      "cases": [
+        "format-time"
+      ]
+    },
+    "format:duration": {
+      "status": "generated",
+      "cases": [
+        "format-duration"
+      ]
+    },
+    "format:email": {
+      "status": "generated",
+      "cases": [
+        "format-email"
+      ]
+    },
+    "format:hostname": {
+      "status": "generated",
+      "cases": [
+        "format-hostname"
+      ]
+    },
+    "format:ipv4": {
+      "status": "generated",
+      "cases": [
+        "format-ipv4"
+      ]
+    },
+    "format:ipv6": {
+      "status": "generated",
+      "cases": [
+        "format-ipv6"
+      ]
+    },
+    "format:uuid": {
+      "status": "generated",
+      "cases": [
+        "format-uuid"
+      ]
+    },
+    "format:uri": {
+      "status": "generated",
+      "cases": [
+        "format-uri"
+      ]
+    },
+    "boolean-schema:false": {
+      "status": "rejected",
+      "cases": [
+        "false-schema"
+      ]
+    },
+    "not": {
+      "status": "rejected",
+      "cases": [
+        "not"
+      ]
+    },
+    "if": {
+      "status": "rejected",
+      "cases": [
+        "conditional"
+      ]
+    },
+    "then": {
+      "status": "rejected",
+      "cases": [
+        "conditional"
+      ]
+    },
+    "else": {
+      "status": "rejected",
+      "cases": [
+        "conditional"
+      ]
+    },
+    "contains": {
+      "status": "rejected",
+      "cases": [
+        "contains"
+      ]
+    },
+    "minContains": {
+      "status": "rejected",
+      "cases": [
+        "contains"
+      ]
+    },
+    "maxContains": {
+      "status": "rejected",
+      "cases": [
+        "contains"
+      ]
+    },
+    "uniqueItems": {
+      "status": "rejected",
+      "cases": [
+        "unique-items"
+      ]
+    },
+    "dependentRequired": {
+      "status": "rejected",
+      "cases": [
+        "dependent-required"
+      ]
+    },
+    "dependentSchemas": {
+      "status": "rejected",
+      "cases": [
+        "dependent-schemas"
+      ]
+    },
+    "propertyNames": {
+      "status": "rejected",
+      "cases": [
+        "property-names"
+      ]
+    },
+    "unevaluatedProperties": {
+      "status": "rejected",
+      "cases": [
+        "unevaluated-properties"
+      ]
+    },
+    "unevaluatedItems": {
+      "status": "rejected",
+      "cases": [
+        "unevaluated-items"
+      ]
+    },
+    "$dynamicRef": {
+      "status": "rejected",
+      "cases": [
+        "dynamic-ref"
+      ]
+    },
+    "$dynamicAnchor": {
+      "status": "rejected",
+      "cases": [
+        "dynamic-ref"
+      ]
+    },
+    "$vocabulary": {
+      "status": "metadata-only",
+      "cases": [
+        "vocabulary"
+      ]
+    },
+    "deprecated": {
+      "status": "annotation-only",
+      "cases": [
+        "deprecated"
+      ]
+    },
+    "contentSchema": {
+      "status": "annotation-only",
+      "cases": [
+        "content-schema"
+      ]
+    },
+    "dependencies": {
+      "status": "rejected",
+      "cases": [
+        "legacy-dependencies"
+      ]
+    },
+    "$ref:remote": {
+      "status": "rejected",
+      "cases": [
+        "remote-ref"
+      ]
+    },
+    "oneOf:overlap": {
+      "status": "rejected",
+      "cases": [
+        "overlapping-one-of"
+      ]
+    },
+    "patternProperties:overlap": {
+      "status": "rejected",
+      "cases": [
+        "overlapping-patterns"
+      ]
+    },
+    "pattern:lookaround": {
+      "status": "rejected",
+      "cases": [
+        "lookaround"
+      ]
+    },
+    "format:idn-email": {
+      "status": "rejected",
+      "cases": [
+        "unsupported-format-idn-email"
+      ]
+    },
+    "format:idn-hostname": {
+      "status": "rejected",
+      "cases": [
+        "unsupported-format-idn-hostname"
+      ]
+    },
+    "format:iri": {
+      "status": "rejected",
+      "cases": [
+        "unsupported-format-iri"
+      ]
+    },
+    "format:iri-reference": {
+      "status": "rejected",
+      "cases": [
+        "unsupported-format-iri-reference"
+      ]
+    },
+    "format:uri-reference": {
+      "status": "rejected",
+      "cases": [
+        "unsupported-format-uri-reference"
+      ]
+    },
+    "format:uri-template": {
+      "status": "rejected",
+      "cases": [
+        "unsupported-format-uri-template"
+      ]
+    },
+    "format:json-pointer": {
+      "status": "rejected",
+      "cases": [
+        "unsupported-format-json-pointer"
+      ]
+    },
+    "format:relative-json-pointer": {
+      "status": "rejected",
+      "cases": [
+        "unsupported-format-relative-json-pointer"
+      ]
+    },
+    "format:regex": {
+      "status": "rejected",
+      "cases": [
+        "unsupported-format-regex"
+      ]
+    },
+    "$ref:mutual": {
+      "status": "generated",
+      "cases": [
+        "mutual-ref",
+        "deep-mutual-ref"
+      ]
+    },
+    "$ref:deep": {
+      "status": "generated",
+      "cases": [
+        "deep-self-ref",
+        "deep-mutual-ref"
+      ]
+    }
+  }
+}

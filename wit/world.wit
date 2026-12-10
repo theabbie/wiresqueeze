@@ -1,0 +1,44 @@
+package wiresqueeze:library@0.2.1;
+
+interface compression {
+    enum error-kind {
+        invalid-schema, invalid-regex, invalid-json, schema-violation, constraint-violation, corrupt-data,
+        limit-exceeded, model,
+    }
+    record codec-error {
+        kind: error-kind,
+        message: string,
+        offset: option<u64>,
+    }
+    variant constraint {
+        json-schema(string),
+        regex(string),
+    }
+    record options {
+        strict: bool,
+        max-bytes: u32,
+    }
+    record stats {
+        constraint-bytes: u64,
+        fallback-bytes: u64,
+        recovery-events: u64,
+        resync-events: u64,
+    }
+    record encoded {
+        data: list<u8>,
+        stats: stats,
+    }
+    /// Omit options for forgiving mode and a 16 MiB uncompressed size limit.
+    create-codec: func(schema: string, settings: option<options>) -> result<codec, codec-error>;
+    /// Explicit type; regex applies to raw UTF-8 text, not a JSON string literal.
+    create-constrained-codec: func(rule: constraint, settings: option<options>) -> result<codec, codec-error>;
+    resource codec {
+        encode: func(text: string) -> result<list<u8>, codec-error>;
+        encode-with-stats: func(text: string) -> result<encoded, codec-error>;
+        decode: func(data: list<u8>) -> result<string, codec-error>;
+    }
+}
+
+world wiresqueeze {
+    export compression;
+}

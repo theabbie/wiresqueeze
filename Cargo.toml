@@ -1,0 +1,33 @@
+[package]
+name = "wiresqueeze"
+version = "0.2.1"
+edition = "2024"
+rust-version = "1.95"
+description = "Schema-guided network payload compression using constrained decoding probability models"
+repository = "https://github.com/theabbie/wiresqueeze"
+license = "MIT"
+readme = "README.md"
+keywords = ["llguidance", "wasm", "structured-output"]
+categories = ["wasm", "compression"]
+include = ["/src/**", "/wit/**", "/tests/**", "/examples/codec.rs", "/Cargo.toml", "/Cargo.lock", "/README.md", "/hero.svg", "/LICENSE"]
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+llguidance = { version = "=1.9.1", default-features = false, features = ["lark", "referencing"] }
+serde_json = { version = "=1.0.157", features = ["arbitrary_precision"] }
+toktrie = "=1.9.1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wit-bindgen = { version = "=0.61.1", default-features = false, features = ["macros", "realloc", "std"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+[dev-dependencies]
+jsonschema = { version = "=0.29.1", default-features = false }
+regex = "1.12"
+

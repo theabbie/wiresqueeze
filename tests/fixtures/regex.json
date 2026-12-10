@@ -1,0 +1,14 @@
+[
+  {"id":"literal","pattern":"hello","valid":["hello"],"invalid":["","hell","hello!"," hello","hello\n"]},
+  {"id":"identifier","pattern":"[A-Z]{2}-[0-9]{4}","valid":["AB-1234","ZZ-0000"],"invalid":["ab-1234","AB-12","AB-x234","AB-12345"," AB-1234"]},
+  {"id":"alternation","pattern":"(?:red|green|blue)","valid":["red","green","blue"],"invalid":["purple","redblue","re"]},
+  {"id":"anchors","pattern":"^[a-z]{1,8}$","valid":["a","example"],"invalid":["A","hello\n","","123"]},
+  {"id":"unicode","pattern":"\\p{Greek}{1,4}","valid":["α","αβγδ"],"invalid":["a","αb","αβγδε"]},
+  {"id":"unicode-literal","pattern":"(?:世界|🦀){1,3}","valid":["世界","🦀世界","🦀🦀🦀"],"invalid":["world","世","🦀🦀🦀🦀"]},
+  {"id":"newline","pattern":"line1\\nline2","valid":["line1\nline2"],"invalid":["line1 line2","line1\r\nline2"]},
+  {"id":"nullable","pattern":"a*","valid":["","a","aaaa"],"invalid":["b","aaXaa","a "]},
+  {"id":"empty","pattern":"","valid":[""],"invalid":["a"," "]},
+  {"id":"dotall","pattern":"(?s:.{0,16})","valid":["","Hello world","hello\n世界","\u0000raw text"],"invalid":["01234567890123456"]},
+  {"id":"escaped-delimiters","pattern":"https://example\\.test/[a-z]{1,6}","valid":["https://example.test/hello"],"invalid":["http://example.test/hello","https://example.test/"]},
+  {"id":"raw-non-json","pattern":"[a-z ]{1,20}","valid":["not json","plain text"],"invalid":["{\"a\":1}","UPPERCASE"]}
+]

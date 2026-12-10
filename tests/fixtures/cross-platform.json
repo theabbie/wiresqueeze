@@ -1,0 +1,5 @@
+{
+  "schema": "{\"type\":\"object\",\"properties\":{\"color\":{\"enum\":[\"red\",\"green\",\"blue\"]},\"count\":{\"type\":\"integer\"}},\"required\":[\"color\",\"count\"],\"additionalProperties\":false}",
+  "json": "{\"color\":\"purple\",\"count\":123456}",
+  "hex": "0221fe24190fc0692af84c10cd4b9500000000"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "wiresqueeze",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build:wasm": "cargo build --locked --release --target wasm32-wasip2",
+    "bindings": "node scripts/bindings.mjs",
+    "test:wasm": "npm run build:wasm && npm run bindings && node examples/node/smoke.mjs"
+  },
+  "devDependencies": {
+    "@bytecodealliance/jco": "1.43.0"
+  },
+  "overrides": {
+    "@bytecodealliance/jco-std": {
+      "minimatch": "11.0.12"
+    },
+    "@bytecodealliance/weval": {
+      "tar": "8.1.7"
+    }
+  }
+}

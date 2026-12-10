@@ -1,0 +1,61 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: bash scripts/setup.sh
+      - run: bash scripts/check.sh
+      - name: Stress test JSON and regex (native and Wasm)
+        timeout-minutes: 15
+        env:
+          STRESS_SAMPLES: '128'
+          STRESS_SEED: '0x57535120261210'
+        run: bash scripts/stress.sh
+      - name: Add stress summary
+        if: always()
+        run: |
+          if [ -f target/stress/summary.md ]; then
+            cat target/stress/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f target/stress/wasm-report.json ]; then
+            cat target/stress/wasm-report.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f target/stress/recursion-wasm-report.json ]; then
+            cat target/stress/recursion-wasm-report.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f target/stress/regex-wasm-report.json ]; then
+            cat target/stress/regex-wasm-report.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f target/stress/wasm-failure.json ]; then
+            printf '\nWasm stress failed; see the stress artifact for reproduction details.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload stress reports and generated samples
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiresqueeze-stress
+          path: target/stress/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wiresqueeze
+          path: |
+            target/wasm32-wasip2/release/wiresqueeze.wasm
+            wit/
+            dist/js/
+            target/package/wiresqueeze-*.crate
+
